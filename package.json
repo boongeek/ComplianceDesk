@@ -1,0 +1,23 @@
+{
+  "name": "compliance-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": "server.js",
+  "scripts": {
+    "dev": "node --watch server_openai.js",
+    "dev:deepseek": "node --watch server.js",
+    "start": "node server_openai.js",
+    "start:deepseek": "node server.js",
+    "check": "node --check server.js && node --check server_openai.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "@langfuse/openai": "^5.4.1",
+    "@langfuse/otel": "^5.4.1",
+    "@opentelemetry/sdk-node": "^0.219.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "openai": "^5.6.0",
+    "zod": "^3.25.64"
+  }
+}

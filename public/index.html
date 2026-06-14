@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Review marketing copy against compliance rules in a vector store."
+    />
+    <title>Compliance Desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Compliance Desk home">
+        <span class="brand-mark">CD</span>
+        <span>Compliance Desk</span>
+      </a>
+      <div class="system-state">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="systemStatus">Checking system</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span>Review workspace</span><span>01 / 03</span></div>
+        <h1>Turn policy into<br /><em>publishable copy.</em></h1>
+        <p>
+          Paste your campaign language. The desk searches your rule library,
+          traces risks to the source, and drafts a safer version.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <form class="input-panel" id="reviewForm">
+          <div class="panel-heading">
+            <div>
+              <span class="step-number">01</span>
+              <h2>Marketing copy</h2>
+            </div>
+            <span class="panel-note">Paste copy to review</span>
+          </div>
+
+          <div class="copy-field">
+            <div class="field-label">
+              <label for="marketingCopy">Marketing copy</label>
+              <button class="text-button" type="button" id="sampleButton">Use sample</button>
+            </div>
+            <textarea
+              id="marketingCopy"
+              name="copy"
+              maxlength="30000"
+              placeholder="Paste an ad, landing page, email, social post, or product claim..."
+            ></textarea>
+            <div class="field-footer">
+              <span>Plain text</span>
+              <span id="characterCount">0 / 30,000</span>
+            </div>
+          </div>
+
+          <button class="review-button" type="submit" id="reviewButton">
+            <span>Run compliance review</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </button>
+          <div class="review-progress" id="reviewProgress" hidden>
+            <div class="progress-meta">
+              <span id="progressLabel">Preparing review</span>
+              <span id="progressValue">0%</span>
+            </div>
+            <div
+              class="progress-track"
+              id="progressTrack"
+              role="progressbar"
+              aria-label="Compliance review progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span class="progress-fill" id="progressFill"></span>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+        </form>
+
+        <aside class="method-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step-number">02</span>
+              <h2>Review method</h2>
+            </div>
+            <span class="panel-note">Agent trace</span>
+          </div>
+          <ol class="method-list">
+            <li data-stage="rules">
+              <span>1</span>
+              <div><strong>Map the rules</strong><small>Find applicable sections and exceptions</small></div>
+            </li>
+            <li data-stage="claims">
+              <span>2</span>
+              <div><strong>Inspect every claim</strong><small>Test wording, context, and disclosures</small></div>
+            </li>
+            <li data-stage="findings">
+              <span>3</span>
+              <div><strong>Build the case</strong><small>Link evidence to source rules</small></div>
+            </li>
+            <li data-stage="rewrite">
+              <span>4</span>
+              <div><strong>Rewrite conservatively</strong><small>Keep the intent, remove the risk</small></div>
+            </li>
+          </ol>
+          <div class="principle">
+            <span>Operating principle</span>
+            <p>Ground every conclusion in the rule library. Flag uncertainty instead of inventing a rule.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="results-section" id="resultsSection" hidden>
+        <div class="results-heading">
+          <div>
+            <span class="step-number">03</span>
+            <h2>Review findings</h2>
+          </div>
+          <button class="secondary-button" id="copyRewriteButton" type="button">Copy final rewrite</button>
+        </div>
+
+        <div class="score-card">
+          <div class="score-ring" id="scoreRing">
+            <strong id="scoreValue">0</strong><span>/100</span>
+          </div>
+          <div class="verdict-copy">
+            <span class="verdict-badge" id="verdictBadge">Needs review</span>
+            <h3 id="resultSummary">Review complete</h3>
+            <p id="reviewerNote"></p>
+          </div>
+          <div class="rule-count">
+            <span>Rules considered</span>
+            <strong id="ruleCount">0</strong>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div>
+            <div class="section-label">
+              <span>Findings</span><span id="findingCount">0 items</span>
+            </div>
+            <div class="findings-list" id="findingsList"></div>
+          </div>
+          <div class="rewrite-column">
+            <div class="section-label"><span>Compliant rewrite</span><span>Draft</span></div>
+            <article class="rewrite-card">
+              <div class="quote-mark">“</div>
+              <p id="compliantRewrite"></p>
+            </article>
+            <div class="section-label examples-label"><span>Ready-to-use examples</span></div>
+            <div id="examplesList" class="examples-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Compliance Desk</span>
+      <p>Decision support only. Final approval belongs with your qualified reviewer.</p>
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
