@@ -1,8 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import OpenAI from "openai";
-import {systemPrompt} from "./helpers/system_prompt.js";
-import {Analysis} from "./helpers/structured_output.js";
+import {systemPrompt} from "./core/system_prompt.js";
+import {Analysis} from "./core/structured_output.js";
 import { zodTextFormat } from "openai/helpers/zod";
 
 

@@ -4,9 +4,9 @@ import { LangfuseSpanProcessor } from "@langfuse/otel";
 import { observeOpenAI } from "@langfuse/openai";
 import express from "express";
 import OpenAI from "openai";
-import {systemPrompt} from "./helpers/system_prompt.js";
-import {Analysis} from "./helpers/structured_output.js";
-import {maskTraceData} from "./helpers/mask_trace_data.js";
+import {systemPrompt} from "./core/system_prompt.js";
+import {Analysis} from "./core/structured_output.js";
+import {maskTraceData} from "./core/mask_trace_data.js";
 import { z } from "zod";
 
 
