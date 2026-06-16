@@ -9,7 +9,7 @@ import { zodTextFormat } from "openai/helpers/zod";
 const app = express();
 const port = process.env.PORT || 3000;
 const openaiApiKey = process.env.OPENAI_API_KEY;
-const openaiModel = process.env.OPENAI_MODEL || "o3";
+const openaiModel = process.env.OPENAI_MODEL || "gpt-4.1";
 const vectorStoreId = process.env.OPENAI_VECTOR_STORE_ID;
 
 
@@ -49,10 +49,12 @@ app.post("/api/analyze", async (request, response) => {
       });
     }
 
+  
+    const reasoningEffort = openaiModel === "o3" ? { effort: "high" } : {};
     const openai = new OpenAI({ apiKey: openaiApiKey });
     const result = await openai.responses.parse({
       model: openaiModel,
-    //  reasoning: { effort: "medium" },
+      reasoning: reasoningEffort,
       input: [
         { role: "system", content: systemPrompt },
         {
